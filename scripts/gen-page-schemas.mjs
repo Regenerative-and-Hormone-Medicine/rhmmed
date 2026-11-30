@@ -51,7 +51,7 @@ const FIELD_TITLES = {
 const DESCRIPTIONS = {
   heading: null, // set per-field below when it holds HTML
   headerTheme: 'Header text colour before scrolling: light = white text over a dark hero image.',
-  mobileFocus: 'Phones only: show the image in a strip above the card, centred on this point (CSS object-position, e.g. "72% 72%" = right and low). Empty = the image sits behind the card as before.',
+  mobileFocus: 'Phones only: a compact hero. The image sits in a strip above the card, centred on this point (CSS object-position, e.g. "72% 72%" = right and low), with less top padding and a slightly smaller heading. Empty = the standard hero.',
   frameId: 'The booking widget\'s own iframe id (its script looks it up). Leave as is.',
   articles: 'The articles shown as cards, in this order (drag to reorder). Each card shows the article\'s title, summary, first category, date and card image (or main image).',
   solutions: 'The Solutions shown as slides, in this order (drag to reorder). Edit a slide\'s text and image in Homepage carousel (Solutions).',
