@@ -8,6 +8,8 @@ import type { Img, Btn } from './types';
 interface Props {
   men: boolean; headingInCard: boolean; crumb: { label: string; href: string } | null; current: string; currentIsH1: boolean;
   heading: string; headingTag: string; cardLabel: string | null; body: string; cta: Btn | null; image: Img;
+  // Up to 479px: the image sits in a 240px strip above the card (not behind it), at this CSS object-position, e.g. "72% 72%".
+  mobileFocus?: string | null;
 }
 const p = Astro.props;
 const H = (p.headingTag === 'h2' ? 'h2' : 'h1') as 'h1' | 'h2';
@@ -25,7 +27,7 @@ const Current = p.currentIsH1 ? 'h1' : 'span';
         <H class="text-h2 max-w-[63.75rem] tracking-[-0.96px] normal-case" set:html={p.heading} />
       </div>
     )}
-    <div class:list={['relative overflow-hidden rounded-lg px-8 pb-8 max-lg:px-6 max-lg:pb-6 max-sm:px-0 max-sm:pt-80 max-sm:pb-0', p.headingInCard ? 'flex min-h-[43.625rem] pt-8' : 'pt-[11.875rem]']}>
+    <div class:list={['relative overflow-hidden rounded-lg px-8 pb-8 max-lg:px-6 max-lg:pb-6 max-sm:px-0 max-sm:pb-0', p.mobileFocus ? 'max-sm:pt-60' : 'max-sm:pt-80',p.headingInCard ? 'flex min-h-[43.625rem] pt-8' : 'pt-[11.875rem]']}>
       <div class:list={['relative z-[1] flex max-w-[31.5rem] flex-col gap-6 rounded-lg bg-white p-6 max-md:max-w-none', p.headingInCard && 'justify-between']}>
         {p.headingInCard && (
           <div class="flex flex-col gap-6">
@@ -50,7 +52,7 @@ const Current = p.currentIsH1 ? 'h1' : 'span';
           )}
         </div>
       </div>
-      {p.image && <img {...imgAttrs(p.image.src, { sizes: '100vw' })} alt={p.image.alt} class="absolute inset-0 z-0 size-full object-cover max-md:object-[100%_50%]" />}
+      {p.image && <img {...imgAttrs(p.image.src, { sizes: '100vw' })} alt={p.image.alt} class:list={['absolute inset-0 z-0 size-full object-cover max-md:object-[100%_50%]', p.mobileFocus && 'max-sm:bottom-auto max-sm:h-60 max-sm:[object-position:var(--mobile-focus)]']} style={p.mobileFocus ? `--mobile-focus: ${p.mobileFocus}` : undefined} />}
     </div>
   </div>
 </section>

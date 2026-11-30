@@ -45,12 +45,13 @@ const FIELD_TITLES = {
   infos: 'Info rows', lines: 'Lines', num: 'Number', html: 'HTML', topPad: 'Top padding', after: 'After the carousel',
   done: 'Success message', fail: 'Error message', consent: 'Consent text', submit: 'Submit button text',
   before: 'Heading before the rotating word', words: 'Rotating words', after: 'Heading after the rotating word',
-  articles: 'Articles', solutions: 'Slides',
+  articles: 'Articles', solutions: 'Slides', mobileFocus: 'Mobile image focus',
   formHeading: 'Form heading', frameId: 'Embed id', tint: 'Hover tint', offset: 'Lowered card (desktop)', narrow: 'Narrow label (tablet)',
 };
 const DESCRIPTIONS = {
   heading: null, // set per-field below when it holds HTML
   headerTheme: 'Header text colour before scrolling: light = white text over a dark hero image.',
+  mobileFocus: 'Phones only: show the image in a strip above the card, centred on this point (CSS object-position, e.g. "72% 72%" = right and low). Empty = the image sits behind the card as before.',
   frameId: 'The booking widget\'s own iframe id (its script looks it up). Leave as is.',
   articles: 'The articles shown as cards, in this order (drag to reorder). Each card shows the article\'s title, summary, first category, date and card image (or main image).',
   solutions: 'The Solutions shown as slides, in this order (drag to reorder). Edit a slide\'s text and image in Homepage carousel (Solutions).',
@@ -99,6 +100,10 @@ for (const p of pages) {
     add(sections.get(type), s);
   }
 }
+
+// Optional fields no snapshot page carries (added after the import), merged into the block's shape.
+const EXTRA = { hero: { mobileFocus: '' } };
+for (const [type, f] of Object.entries(EXTRA)) add(sections.get(type), f);
 
 const q = (s) => JSON.stringify(s);
 const isImage = (sh) => sh.kinds.has('object') && [...sh.fields.keys()].sort().join() === 'alt,src';
