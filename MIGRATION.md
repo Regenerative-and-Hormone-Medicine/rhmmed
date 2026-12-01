@@ -487,6 +487,12 @@ Deliberate deviations from live (live is broken here; ours is not):
 - 992–1099px: nav labels don't wrap (nowrap + 8px side padding). Live wraps "Book VIP Call" onto 3 lines there.
 - /scheduling has no header "Book VIP Call" button (desktop, mobile bar, mobile menu): `showCta` in Header.astro.
   Asked and approved by Michael Beattie (RHM) on 2026-11-27, after the Webflow cutover. The footer link stays.
+- Treatment hero `mobileFocus` (optional, Sanity field "Mobile image focus"): at ≤479 the image sits in a 240px strip above
+  the card at that object-position instead of behind the card (live shows only the top of the image there). Set on
+  /advance-home-testing ("72% 75%", the kit box), with a new headline/subhead; asked by Evgenii 2026-11-30.
+  With it, up to 767px: less top padding, 36px max heading, 1rem eyebrow/heading/body gaps, 2rem to the button, no min height.
+- /advance-home-testing: up to 767px the header bar has no "Book VIP Call" button (it stays in the opened menu):
+  `barCtaClass` in Header.astro. Evgenii, approved 2026-12-01.
 
 Semantics (no copy changes): nav groups and dropdowns are `<ul>/<li>`, footer columns are `<nav aria-labelledby>` lists,
 `aria-current="page"` on the current nav link, logo SVG ids unique per instance (`LogoMark.astro`; header + footer used to

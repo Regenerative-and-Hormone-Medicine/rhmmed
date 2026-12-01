@@ -50,6 +50,7 @@ export const sectionTypes = [
       defineField({ name: "body", type: 'text', rows: 6, description: 'HTML, rendered as-is.' }),
       defineField({ name: "cta", title: "Button", type: 'button' }),
       defineField({ name: "image", type: 'siteImage' }),
+      defineField({ name: "mobileFocus", title: "Mobile image focus", type: 'string', description: "Phones only: a compact hero. The image sits in a strip above the card, centred on this point (CSS object-position, e.g. \"72% 72%\" = right and low), with less top padding and a slightly smaller heading. Empty = the standard hero." }),
     ],
     preview: { select: { h: 'heading', l: 'label', x: 'html' }, prepare: ({ h, l, x }) => ({ title: strip(h || l || x).slice(0, 80) || "Treatment hero", subtitle: "Treatment hero" }) },
   }),

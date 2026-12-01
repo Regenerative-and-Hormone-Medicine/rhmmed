@@ -13,6 +13,8 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').r
 const isHome = path === '/';
 // No "Book VIP Call" button on the booking page itself (Michael Beattie, 2026-11-27).
 const showCta = path !== '/scheduling';
+// Home test kit landing page: up to 767px the bar has no "Book VIP Call" button; it stays in the opened menu (Evgenii, 2026-11-30).
+const barCtaClass = path === '/advance-home-testing' ? 'max-md:hidden' : '';
 const current = (href?: string) => (href === path ? 'page' : undefined);
 
 const toneHover = (t?: NavItem['tone']) =>
@@ -72,7 +74,7 @@ const toneHover = (t?: NavItem['tone']) =>
 
     <!-- Tablet / mobile -->
     <div class="hidden items-center gap-2 max-lg:flex max-sm:gap-1">
-      {showCta && <Button href="/scheduling" size="sm">Book VIP Call</Button>}
+      {showCta && <Button href="/scheduling" size="sm" class={barCtaClass}>Book VIP Call</Button>}
       <button type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu" class="p-[18px] max-sm:p-2.5">
         <svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
