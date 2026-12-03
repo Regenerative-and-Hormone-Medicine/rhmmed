@@ -692,3 +692,11 @@ tag and the CSS of the changes above).
 
 **Resources:** the cloud CTA video is `preload="none"` and starts when it nears the viewport (0.9 MB less per page view);
 the preview host reads published content through Sanity's API CDN (`useCdn: !drafts`; 1M vs 250k requests a month).
+
+## Webflow dependencies removed (Evgenii, 2026-12-03)
+
+- Article JSON-LD (`src/data/live-head.json`): 23 hero photos now use the article's Sanity asset URL (19 the same file, 4 the
+  original PNG of the same picture instead of Webflow's AVIF copy); the publisher logo is the same file, self-hosted.
+- Sanity `page-privacy-policy` / `page-terms-of-use`: two dead `psrmed.webflow.io` links go to `/contact` and `/privacy-policy`
+  (link text unchanged).
+- Left: `n.agent='plwebflow'` in the Meta pixel snippet is only a label, nothing loads from Webflow.

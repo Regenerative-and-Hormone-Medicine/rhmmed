@@ -88,6 +88,8 @@ Never rename a route without a planned redirect.
 live per page into `src/data/live-head.json`; `public/sitemap.xml` and `public/robots.txt` are live's files. Refresh all four
 with `node scripts/fetch-live-head.mjs` (don't hand-edit, don't generate new ones). Pages not on live (404, /style-guide)
 keep `index, follow`. Never add schema live doesn't have. (The 23 Nov launch-pass additions were reverted; these are copies.)
+**No Webflow dependencies (Evgenii, 2026-12-03):** article schema photos are the Sanity hero URLs and the schema logo is
+`public/images/site/rhm-logo-grey.png`. Never point a page at `website-files.com` or `webflow.io`.
 URLs have no trailing slash (`trailingSlash: 'never'`, `build.format: 'file'` → `dist/men.html`). Don't change that: it is
 what keeps `/men` a 200 with no redirect (with `cleanUrls` + `trailingSlash: false` in vercel.json).
 
