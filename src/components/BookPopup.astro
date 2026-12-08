@@ -1,0 +1,58 @@
+---
+// Corner pop-up for the Cheating Death lead magnet (Evgenii, 2026-12-08; agreed on the 2026-12-07 RHM call: link the book
+// site-wide with an easy-to-close corner pop-up shown daily, then compare data). Bottom left, appears after a few seconds,
+// on every page, once per calendar day (cookie that expires at local midnight). Clicks and closes go to the dataLayer
+// (book_popup_view / book_popup_click / book_popup_close) so the test can be measured in GA4.
+// The book in its grey frame, same image as the /articles and /cheating-death book blocks (already on the site).
+const cover = '/images/site/cheating-death-thumb.jpg'; // 252 px copy of 6ae8d2c2…_cheating-death-cta.jpg (that one is 458 KB)
+---
+
+<aside
+  id="book-popup"
+  aria-label="Free chapters of Cheating Death"
+  hidden
+  class="fixed bottom-6 left-6 z-50 flex w-[26.5rem] items-center gap-3.5 rounded-lg bg-white py-3 pl-3 pr-11 max-sm:pr-9 text-ink shadow-[0_12px_40px_rgba(5,5,20,0.18)] opacity-0 translate-y-3 transition-[opacity,translate] duration-350 ease-out-soft max-sm:inset-x-4 max-sm:bottom-4 max-sm:w-auto max-sm:gap-3 max-sm:pl-3"
+>
+  <a href="/cheating-death" data-book-popup-cta tabindex="-1" class="shrink-0">
+    <img src={cover} width="252" height="228" alt="" loading="lazy" class="h-[5.25rem] w-auto rounded-md max-sm:h-16" />
+  </a>
+  <div class="flex min-w-0 flex-col gap-0.5">
+    <p class="text-body-r font-medium max-sm:text-[0.9375rem]">Feeling older than you should?</p>
+    <p class="text-[0.875rem] leading-[1.3] text-ink-70">Dr. Rand’s book explains why.</p>
+    <a href="/cheating-death" data-book-popup-cta class="mt-1 self-start text-btn underline underline-offset-4 hover:no-underline">Read the first chapter free</a>
+  </div>
+  <button
+    type="button"
+    data-book-popup-close
+    aria-label="Close"
+    class="absolute top-0.5 right-0.5 grid size-11 max-sm:size-10 place-items-center rounded-pill text-ink-70 transition-colors duration-200 hover:text-ink"
+  >
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+  </button>
+</aside>
+
+<script>
+  // Shown once per calendar day: a cookie that expires at the visitor's next local midnight, so it resets every day.
+  const COOKIE = 'rhm_book_popup';
+  const el = document.getElementById('book-popup');
+  const track = (event: string) => ((window as any).dataLayer = (window as any).dataLayer || []).push({ event });
+  const seen = document.cookie.split('; ').some((c) => c.startsWith(COOKIE + '='));
+  const force = new URLSearchParams(location.search).has('book-popup'); // QA: ?book-popup shows it regardless
+  if (el && (force || !seen)) {
+    const close = () => {
+      el.classList.add('opacity-0', 'translate-y-3');
+      setTimeout(() => (el.hidden = true), 350);
+    };
+    setTimeout(() => {
+      el.hidden = false;
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-3'));
+      const midnight = new Date();
+      midnight.setHours(24, 0, 0, 0);
+      document.cookie = `${COOKIE}=1; expires=${midnight.toUTCString()}; path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+      track('book_popup_view');
+    }, force ? 0 : 4000);
+    el.querySelector('[data-book-popup-close]')?.addEventListener('click', () => { track('book_popup_close'); close(); });
+    el.querySelectorAll('[data-book-popup-cta]').forEach((a) => a.addEventListener('click', () => track('book_popup_click')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !el.hidden) close(); });
+  }
+</script>
